@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIOps Triage Assistant · Repayx SRE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- ── Top Bar ──────────────────────────────────────────────────────────────── -->
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="logo-icon">⬡</span>
+    <span class="logo-text">AIOps <span class="logo-accent">Triage</span></span>
+    <span class="cluster-badge" id="cluster-badge">repayx-gke-prod</span>
+  </div>
+  <div class="topbar-right">
+    <span class="oncall-label">ON-CALL</span>
+    <span class="oncall-name" id="oncall-name">—</span>
+    <span class="status-pill" id="global-status">LOADING</span>
+    <span class="last-updated" id="last-updated">—</span>
+  </div>
+</header>
+
+<!-- ── Summary Cards ────────────────────────────────────────────────────────── -->
+<section class="summary-row" id="summary-row">
+  <div class="card card-critical">
+    <div class="card-label">CRITICAL ALERTS</div>
+    <div class="card-value" id="s-critical">—</div>
+  </div>
+  <div class="card card-warning">
+    <div class="card-label">WARNINGS</div>
+    <div class="card-value" id="s-warning">—</div>
+  </div>
+  <div class="card card-neutral">
+    <div class="card-label">AFFECTED SERVICES</div>
+    <div class="card-value" id="s-services">—</div>
+  </div>
+  <div class="card card-neutral">
+    <div class="card-label">AFFECTED NODES</div>
+    <div class="card-value" id="s-nodes">—</div>
+  </div>
+  <div class="card card-info">
+    <div class="card-label">EST. MTTR</div>
+    <div class="card-value" id="s-mttr">—</div>
+  </div>
+</section>
+
+<!-- ── Tab Nav ───────────────────────────────────────────────────────────────── -->
+<nav class="tab-nav">
+  <button class="tab active" data-tab="incidents">Incident Groups</button>
+  <button class="tab" data-tab="alerts">Alert Stream</button>
+  <button class="tab" data-tab="anomalies">Anomaly Detection</button>
+  <button class="tab" data-tab="logs">Correlated Logs</button>
+</nav>
+
+<!-- ── Main Content ──────────────────────────────────────────────────────────── -->
+<main class="main-content">
+
+  <!-- Incidents Tab -->
+  <div class="tab-pane active" id="tab-incidents">
+    <div class="pane-header">
+      <h2 class="pane-title">AIOps Correlated Incidents <span class="pane-sub">— blast-radius grouping</span></h2>
+    </div>
+    <div id="incidents-list" class="incidents-list">
+      <div class="loading-msg">Running triage correlation engine…</div>
+    </div>
+  </div>
+
+  <!-- Alerts Tab -->
+  <div class="tab-pane" id="tab-alerts">
+    <div class="pane-header">
+      <h2 class="pane-title">Active Alert Stream <span class="pane-sub">— scored &amp; ranked</span></h2>
+      <div class="filter-row">
+        <button class="filter-btn active" data-severity="all">All</button>
+        <button class="filter-btn" data-severity="critical">Critical</button>
+        <button class="filter-btn" data-severity="warning">Warning</button>
+      </div>
+    </div>
+    <div id="alerts-table-wrap">
+      <div class="loading-msg">Fetching alert stream…</div>
+    </div>
+  </div>
+
+  <!-- Anomalies Tab -->
+  <div class="tab-pane" id="tab-anomalies">
+    <div class="pane-header">
+      <h2 class="pane-title">Anomaly Detection <span class="pane-sub">— time-series metric deviations</span></h2>
+    </div>
+    <div id="anomalies-list">
+      <div class="loading-msg">Running anomaly scorer…</div>
+    </div>
+  </div>
+
+  <!-- Logs Tab -->
+  <div class="tab-pane" id="tab-logs">
+    <div class="pane-header">
+      <h2 class="pane-title">Correlated Log Stream <span class="pane-sub">— Loki</span></h2>
+      <div class="filter-row">
+        <select id="log-service-select" class="log-select">
+          <option value="all">All services</option>
+          <option value="payment-service">payment-service</option>
+          <option value="auth-service">auth-service</option>
+          <option value="coredns">coredns</option>
+          <option value="argocd-application-controller">argocd-application-controller</option>
+          <option value="loki-distributor">loki-distributor</option>
+          <option value="node-exporter">node-exporter</option>
+        </select>
+      </div>
+    </div>
+    <div id="logs-stream" class="logs-stream">
+      <div class="loading-msg">Loading log stream…</div>
+    </div>
+  </div>
+
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
